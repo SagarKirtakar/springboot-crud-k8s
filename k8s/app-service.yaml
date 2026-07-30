@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: springboot-crud-k8s-service
+
+spec:
+  selector:
+    app: springboot-crud-k8s
+
+  type: NodePort
+
+  ports:
+    - port: 8080
+      targetPort: 8080

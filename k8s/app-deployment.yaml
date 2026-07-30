@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: springboot-crud-k8s
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: springboot-crud-k8s
+
+  template:
+    metadata:
+      labels:
+        app: springboot-crud-k8s
+
+    spec:
+      containers:
+        - name: springboot-crud-k8s
+          image: springboot-crud-k8s:1.0
+          imagePullPolicy: Never
+
+          ports:
+            - containerPort: 8080
+
+          env:
+            - name: DB_HOST
+              value: mysql
+
+            - name: DB_NAME
+              value: product_db
+
+            - name: DB_USERNAME
+              value: root
+
+            - name: DB_PASSWORD
+              value: root
