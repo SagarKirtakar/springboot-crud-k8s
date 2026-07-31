@@ -1,39 +1,62 @@
+# Kubernetes API version for Deployment
 apiVersion: apps/v1
+
+# Type of Kubernetes object
 kind: Deployment
 
+# Deployment name
 metadata:
   name: springboot-crud-k8s
 
 spec:
+  # Number of Pods (application instances) to run
   replicas: 2
 
+  # Deployment manages Pods with this label
   selector:
     matchLabels:
       app: springboot-crud-k8s
 
+  # Template used to create Pods
   template:
     metadata:
+      # Label assigned to every Pod
       labels:
         app: springboot-crud-k8s
 
     spec:
+      # List of containers inside the Pod
       containers:
+
+        # Container name
         - name: springboot-crud-k8s
+
+          # Docker image to run
           image: springboot-crud-k8s:1.0
+
+          # Don't pull image from Docker Hub
+          # Use the image already loaded in Minikube
           imagePullPolicy: Never
 
+          # Application runs on port 8080
           ports:
             - containerPort: 8080
 
+          # Environment variables passed to Spring Boot
           env:
+
+            # MySQL Service name (hostname)
             - name: DB_HOST
               value: mysql
 
+            # Database name
             - name: DB_NAME
               value: product_db
 
+            # MySQL username
             - name: DB_USERNAME
               value: root
 
+            # MySQL password
             - name: DB_PASSWORD
               value: root

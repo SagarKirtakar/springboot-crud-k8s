@@ -1,15 +1,25 @@
+# Kubernetes API version
 apiVersion: v1
+
+# Create a Service object
 kind: Service
 
+# Service name
 metadata:
   name: mysql
 
 spec:
+  # Service sends traffic to Pods having this label
   selector:
     app: mysql
 
+  # Expose MySQL on port 3306
   ports:
+    # Service Port
     - port: 3306
+
+      # Port on which MySQL is running inside the Pod
       targetPort: 3306
 
+  # Internal Service (accessible only inside the Kubernetes cluster)
   type: ClusterIP

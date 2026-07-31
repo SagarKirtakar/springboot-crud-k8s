@@ -1,15 +1,29 @@
+# Kubernetes API version for Service
 apiVersion: v1
+
+# Type of Kubernetes object
 kind: Service
 
+# Service name
 metadata:
   name: springboot-crud-k8s-service
 
 spec:
+  # Service sends traffic to Pods having this label
   selector:
     app: springboot-crud-k8s
 
+  # Exposes the application outside the Kubernetes cluster
   type: NodePort
 
   ports:
+    # Port exposed by the Service
     - port: 8080
+
+      # Port on which the application is running inside the Pod
       targetPort: 8080
+
+      # NodePort is optional.
+      # If not specified, Kubernetes automatically assigns one
+      # Example:
+      # nodePort: 30080

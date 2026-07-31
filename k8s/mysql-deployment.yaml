@@ -1,55 +1,78 @@
+# Kubernetes API version
 apiVersion: v1
+
+# Create a Persistent Volume (PV)
 kind: PersistentVolume
 
+# Persistent Volume name
 metadata:
   name: mysql-pv
 
 spec:
+  # Total storage capacity
   capacity:
     storage: 1Gi
 
+  # Only one Pod can read and write at a time
   accessModes:
     - ReadWriteOnce
 
+  # Keep data even if PVC is deleted
   persistentVolumeReclaimPolicy: Retain
 
+  # Store data on the Minikube node
   hostPath:
     path: /data/mysql
 
 ---
 
+# Kubernetes API version for Deployment
 apiVersion: apps/v1
+
+# Create a Deployment
 kind: Deployment
 
+# Deployment name
 metadata:
   name: mysql
 
 spec:
+  # Run only one MySQL Pod
   replicas: 1
 
+  # Deployment manages Pods with this label
   selector:
     matchLabels:
       app: mysql
 
+  # Blueprint for creating Pods
   template:
     metadata:
+      # Label assigned to the Pod
       labels:
         app: mysql
 
     spec:
       containers:
+        # MySQL container name
         - name: mysql
+
+          # Official MySQL Docker image
           image: mysql:8.4
 
+          # MySQL listens on port 3306
           ports:
             - containerPort: 3306
 
+          # Environment variables for MySQL
           env:
+            # Root user password
             - name: MYSQL_ROOT_PASSWORD
               value: root
 
+            # Database created automatically
             - name: MYSQL_DATABASE
               value: product_db
 
+          # Pull image only if it doesn't already exist
           imagePullPolicy: IfNotPresent
-
